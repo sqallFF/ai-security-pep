@@ -1,0 +1,30 @@
+# Python
+venv/
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+.Python
+
+# Environment
+.env
+.env.local
+
+# AWS
+*.zip
+function.zip
+response.json
+credentials.csv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
