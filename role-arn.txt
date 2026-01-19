@@ -1,0 +1,1 @@
+﻿arn:aws:iam::486949319978:role/ai-security-lambda-role

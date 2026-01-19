@@ -1,0 +1,8 @@
+﻿{
+  "body": "{\"prompt\": \"What is AI security?\", \"model_id\": \"test\"}",
+  "requestContext": {
+    "authorizer": {
+      "principalId": "test-user-123"
+    }
+  }
+}

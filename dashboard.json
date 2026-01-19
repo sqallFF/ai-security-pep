@@ -1,0 +1,33 @@
+﻿{
+  "widgets": [
+    {
+      "type": "metric",
+      "properties": {
+        "metrics": [
+          ["AWS/Lambda", "Invocations", {"stat": "Sum", "label": "Total Requests"}],
+          [".", "Errors", {"stat": "Sum", "label": "Errors"}],
+          [".", "Duration", {"stat": "Average", "label": "Avg Response Time (ms)"}]
+        ],
+        "period": 300,
+        "stat": "Average",
+        "region": "us-east-1",
+        "title": "AI Security PEP - Metrics",
+        "dimensions": {
+          "FunctionName": ["ai-security-pep"]
+        },
+        "yAxis": {
+          "left": {"min": 0}
+        }
+      }
+    },
+    {
+      "type": "log",
+      "properties": {
+        "query": "SOURCE '/aws/lambda/ai-security-pep'\n| fields @timestamp, event_type, user_id, trust_score\n| filter event_type = 'prompt_injection_detected'\n| sort @timestamp desc\n| limit 20",
+        "region": "us-east-1",
+        "title": "Recent Injection Attempts",
+        "stacked": false
+      }
+    }
+  ]
+}
